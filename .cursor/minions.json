@@ -1,0 +1,17 @@
+{
+  "requested": [],
+  "packs": [],
+  "files": [
+    "hooks.json",
+    "hooks/model-cost-guard.py",
+    "rules/engineering.mdc",
+    "rules/plan-before-feature.mdc",
+    "rules/token-economy.mdc",
+    "skills/code-review/SKILL.md",
+    "skills/code/SKILL.md",
+    "skills/plan-feature/SKILL.md",
+    "skills/pull-request/SKILL.md",
+    "skills/test/SKILL.md",
+    "templates/PLAN.md"
+  ]
+}

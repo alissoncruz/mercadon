@@ -1,0 +1,6 @@
+2026-12-08 promocoes-home — mostra na página inicial os produtos em promoção, agrupados por categoria.
+2026-12-08 carrossel-home — troca o banner da página inicial por um carrossel das promoções do dia, com o preço promocional em vermelho.
+2026-12-08 textos-pt-br — troca os textos fixos da página inicial para português do Brasil.
+2026-12-08 marca-lua-delivery — troca o nome visível da vitrine para Lua Delivery e mostra a logo da lua.
+2026-12-08 sem-medusa — tira o nome Medusa do que a vitrine mostra e usa Lua Delivery no lugar.
+2026-12-08 vitrine-pt-br — traduz o restante dos textos visíveis da vitrine para português do Brasil.

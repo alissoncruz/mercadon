@@ -83,7 +83,7 @@ export default async function Home(props: {
   ]
 
   return (
-    <>
+    <div className="bg-[#fffdf6]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
@@ -95,6 +95,6 @@ export default async function Home(props: {
           <FeaturedProducts collections={collections} region={region} />
         </ul>
       </div>
-    </>
+    </div>
   )
 }

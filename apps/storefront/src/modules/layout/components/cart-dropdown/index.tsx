@@ -110,7 +110,7 @@ const CartDropdown = ({
       <Popover className="relative h-full">
         <PopoverButton className="h-full">
           <LocalizedClientLink
-            className="hover:text-ui-fg-base"
+            className="hover:text-white"
             href="/cart"
             data-testid="nav-cart-link"
           >{`Carrinho (${totalItems})`}</LocalizedClientLink>

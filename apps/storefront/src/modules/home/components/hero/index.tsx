@@ -1,7 +1,6 @@
 import { listProducts } from "@lib/data/products"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
-import StoreMark from "@modules/layout/components/store-mark"
 import PromoCarousel, { PromoSlide } from "./promo-carousel"
 
 export default async function Hero({
@@ -43,12 +42,9 @@ export default async function Hero({
     })
   }
 
-  return (
-    <div>
-      <div className="flex items-center justify-center border-b border-ui-border-base bg-white py-4">
-        <StoreMark />
-      </div>
-      {slides.length ? <PromoCarousel slides={slides} /> : null}
-    </div>
-  )
+  if (!slides.length) {
+    return null
+  }
+
+  return <PromoCarousel slides={slides} />
 }

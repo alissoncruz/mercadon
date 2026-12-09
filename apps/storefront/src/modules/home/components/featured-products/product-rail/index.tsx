@@ -18,7 +18,7 @@ export default async function ProductRail({
     regionId: region.id,
     queryParams: {
       collection_id: collection.id,
-      fields: "*variants.calculated_price",
+      fields: "title,handle,thumbnail,*variants.calculated_price",
     },
   })
 
@@ -29,7 +29,9 @@ export default async function ProductRail({
   return (
     <div className="content-container py-12 small:py-24">
       <div className="flex justify-between mb-8">
-        <Text className="txt-xlarge">{collection.title}</Text>
+        <Text className="txt-xlarge inline-flex min-h-10 items-center rounded-full bg-[#1a1a1a] px-4 text-[#ffe14d]">
+          {collection.title}
+        </Text>
         <InteractiveLink href={`/collections/${collection.handle}`}>
           Ver tudo
         </InteractiveLink>

@@ -20,6 +20,14 @@ type ShippingProps = {
   availableShippingMethods: HttpTypes.StoreCartShippingOption[] | null
 }
 
+function isPiripiriAddress(
+  address?: { city?: string | null; province?: string | null } | null
+) {
+  const city = address?.city?.trim().toLocaleLowerCase("pt-BR") ?? ""
+  const province = address?.province?.trim().toLowerCase() ?? ""
+  return city === "piripiri" && (province === "pi" || province === "br-pi")
+}
+
 function formatAddress(address: HttpTypes.StoreCartAddress) {
   if (!address) {
     return ""
@@ -196,6 +204,13 @@ const Shipping: React.FC<ShippingProps> = ({
               </span>
             </div>
             <div data-testid="delivery-options-container">
+              {cart.shipping_address?.city &&
+                !isPiripiriAddress(cart.shipping_address) &&
+                !_shippingMethods?.length && (
+                  <Text className="mb-4 txt-medium text-ui-fg-base">
+                    A loja só entrega em Piripiri-PI.
+                  </Text>
+                )}
               <div className="pb-8 md:pt-0 pt-2">
                 {hasPickupOptions && (
                   <RadioGroup

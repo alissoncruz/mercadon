@@ -169,14 +169,15 @@ export default async function initial_data_seed({
     service_zones: [
       {
         name: storeCity,
-        geo_zones: [
-          {
-            type: "city",
-            country_code: "br",
-            province_code: storeProvince,
-            city: storeCity,
-          },
-        ],
+        geo_zones: [storeProvince, "PI"].filter(
+          (provinceCode, index, codes) =>
+            provinceCode && codes.indexOf(provinceCode) === index
+        ).map((provinceCode) => ({
+          type: "city" as const,
+          country_code: "br",
+          province_code: provinceCode,
+          city: storeCity,
+        })),
       },
     ],
   });

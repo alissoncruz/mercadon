@@ -5,3 +5,4 @@
 2026-12-08 sem-medusa — tira o nome Medusa do que a vitrine mostra e usa Lua Delivery no lugar.
 2026-12-08 vitrine-pt-br — traduz o restante dos textos visíveis da vitrine para português do Brasil.
 2026-12-08 home-banana — aplica na página inicial o layout amarelo com o personagem de macacão.
+2026-12-11 menu-categorias — mostra um menu à direita com as categorias para o cliente abrir os produtos.

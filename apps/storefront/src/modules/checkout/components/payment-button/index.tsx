@@ -1,6 +1,6 @@
 "use client"
 
-import { isAdyen, isManual, isStripeLike } from "@lib/constants"
+import { isAdyen, isManual, isStorePayment, isStripeLike } from "@lib/constants"
 import { placeOrder } from "@lib/data/cart"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
@@ -46,7 +46,8 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
           data-testid={dataTestId}
         />
       )
-    case isManual(paymentSession?.provider_id):
+    case isManual(paymentSession?.provider_id) ||
+      isStorePayment(paymentSession?.provider_id):
       return (
         <ManualTestPaymentButton notReady={notReady} data-testid={dataTestId} />
       )

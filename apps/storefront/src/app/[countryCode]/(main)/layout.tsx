@@ -56,8 +56,8 @@ export default async function PageLayout(props: { children: React.ReactNode }) {
     <>
       <Nav />
       {categories.length ? (
-        <div className="flex flex-col small:grid small:grid-cols-[minmax(0,1fr)_220px] small:items-start">
-          <div className="order-2 min-w-0 small:order-1 small:col-start-1">
+        <div className="flex flex-col small:grid small:grid-cols-[220px_minmax(0,1fr)] small:items-start">
+          <div className="order-2 min-w-0 small:col-start-2">
             {page}
           </div>
           <CategoryMenu collections={categories} />

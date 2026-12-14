@@ -1,6 +1,6 @@
 "use client"
 import { RadioGroup } from "@headlessui/react"
-import { getPaymentInfo, isStripeLike } from "@lib/constants"
+import { getPaymentInfo, isStripeLike, storePaymentMethodIds } from "@lib/constants"
 import { initiatePaymentSession } from "@lib/data/cart"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -146,7 +146,23 @@ const Payment = ({
                 value={selectedPaymentMethod}
                 onChange={(value: string) => setPaymentMethod(value)}
               >
-                {availablePaymentMethods.map((paymentMethod) => (
+                {[...availablePaymentMethods]
+                  .filter((paymentMethod) => paymentMethod.id !== "pp_system_default")
+                  .sort((a, b) => {
+                    const aIndex = storePaymentMethodIds.indexOf(a.id)
+                    const bIndex = storePaymentMethodIds.indexOf(b.id)
+                    if (aIndex === -1 && bIndex === -1) {
+                      return a.id > b.id ? 1 : -1
+                    }
+                    if (aIndex === -1) {
+                      return 1
+                    }
+                    if (bIndex === -1) {
+                      return -1
+                    }
+                    return aIndex - bIndex
+                  })
+                  .map((paymentMethod) => (
                   <div key={paymentMethod.id}>
                     {isStripeLike(paymentMethod.id) ? (
                       <StripePaymentContainer
@@ -231,7 +247,10 @@ const Payment = ({
                       <CreditCard />
                     )}
                   </Container>
-                  <Text>Another step will appear</Text>
+                  <Text>
+                    {getPaymentInfo(activeSession?.provider_id)?.title ||
+                      activeSession?.provider_id}
+                  </Text>
                 </div>
               </div>
             </div>

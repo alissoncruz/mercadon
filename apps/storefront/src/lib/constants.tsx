@@ -29,8 +29,30 @@ export const paymentInfoMap: Record<
     title: "Manual Payment",
     icon: <CreditCard />,
   },
-  // Add more payment providers here
+  pp_retirada_loja: {
+    title: "Pagar na retirada",
+    icon: <CreditCard />,
+  },
+  pp_credito_loja: {
+    title: "Cartão de crédito",
+    icon: <CreditCard />,
+  },
+  pp_debito_loja: {
+    title: "Cartão de débito",
+    icon: <CreditCard />,
+  },
+  pp_dinheiro_loja: {
+    title: "Dinheiro",
+    icon: <CreditCard />,
+  },
 }
+
+export const storePaymentMethodIds = [
+  "pp_retirada_loja",
+  "pp_credito_loja",
+  "pp_debito_loja",
+  "pp_dinheiro_loja",
+]
 
 /*
  * Medusa Payments registers one provider per payment account, with the ID
@@ -101,6 +123,10 @@ export const isPaypal = (providerId?: string) => {
 }
 export const isManual = (providerId?: string) => {
   return providerId?.startsWith("pp_system_default")
+}
+
+export const isStorePayment = (providerId?: string) => {
+  return !!providerId && storePaymentMethodIds.includes(providerId)
 }
 
 // Add currencies that don't need to be divided by 100

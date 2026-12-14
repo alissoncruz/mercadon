@@ -55,7 +55,7 @@ export default function CategoryMenu({
   )
 
   return (
-    <div className="order-1 small:order-2 small:col-start-2 small:row-start-1 small:sticky small:top-16 small:self-start">
+    <div className="order-1 small:col-start-1 small:row-start-1 small:sticky small:top-16 small:self-start">
       <div className="px-4 pt-4 small:hidden">
         <button
           type="button"

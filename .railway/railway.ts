@@ -63,7 +63,9 @@ export default defineRailway(() => {
       ignore: [
         "RAILWAY_*",
         "backend/DATABASE_URL",
+        "backend/NIXPACKS_NODE_VERSION",
         "storefront/NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY",
+        "storefront/NIXPACKS_NODE_VERSION",
       ],
     },
   })

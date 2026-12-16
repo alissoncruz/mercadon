@@ -392,7 +392,6 @@ export async function seedPromotionalPrices({
           title,
           description: "Preços promocionais das coleções da loja.",
           status: "active",
-          type: "sale",
           prices,
         },
       ],

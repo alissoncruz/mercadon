@@ -18,7 +18,8 @@ export default async function formasPagamento({
 
   for (const region of regions) {
     const current = (region.payment_providers ?? [])
-      .map((provider: { id: string }) => provider.id)
+      .map((provider) => provider?.id)
+      .filter((id): id is string => Boolean(id))
       .sort();
     const next = [...storePaymentProviderIds].sort();
     const same =

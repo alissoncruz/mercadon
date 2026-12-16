@@ -17,6 +17,12 @@ function createStorePaymentProvider(method: string) {
   class StorePaymentProvider extends AbstractPaymentProvider {
     static identifier = method
 
+    // Public so ModuleProvider accepts the class and tests can construct it.
+    constructor(container: Record<string, unknown>, options: Record<string, unknown>) {
+      // AbstractPaymentProvider constructor is protected; subclass must re-expose it.
+      super(container as never, options as never)
+    }
+
     async initiatePayment() {
       return { id: method, data: { method } }
     }

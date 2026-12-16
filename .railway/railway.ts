@@ -15,6 +15,8 @@ export default defineRailway(() => {
       buildCommand: "pnpm --filter @dtc/backend run build",
       watchPatterns: ["/apps/backend/**"],
     },
+    // start applies the store payment methods to the live region, then boots Medusa.
+    // The Neon database was seeded with pp_system_default, which this config does not load.
     start: "pnpm --filter @dtc/backend start",
     healthcheck: "/health",
     healthcheckTimeout: 300,

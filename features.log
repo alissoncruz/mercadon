@@ -10,3 +10,4 @@
 2026-12-13 formas-pagamento — mostra no checkout pagar na retirada, cartão de crédito, cartão de débito e dinheiro.
 2026-12-14 menu-categorias-esquerda — mostra o menu de categorias à esquerda, com a mesma lista simples.
 2026-12-15 stage-cloud — sobe o stage na Railway, com o banco no Neon que já existe.
+2026-12-16 pagamento-railway — no boot, liga as formas da loja à região que já está no Neon.

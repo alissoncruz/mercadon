@@ -45,6 +45,10 @@ export const paymentInfoMap: Record<
     title: "Dinheiro",
     icon: <CreditCard />,
   },
+  pp_pix_pix: {
+    title: "Pix",
+    icon: <CreditCard />,
+  },
 }
 
 export const storePaymentMethodIds = [
@@ -52,6 +56,11 @@ export const storePaymentMethodIds = [
   "pp_credito_loja",
   "pp_debito_loja",
   "pp_dinheiro_loja",
+]
+
+export const checkoutPaymentMethodIds = [
+  ...storePaymentMethodIds,
+  "pp_pix_pix",
 ]
 
 /*
@@ -127,6 +136,10 @@ export const isManual = (providerId?: string) => {
 
 export const isStorePayment = (providerId?: string) => {
   return !!providerId && storePaymentMethodIds.includes(providerId)
+}
+
+export const isPix = (providerId?: string) => {
+  return providerId === "pp_pix_pix"
 }
 
 // Add currencies that don't need to be divided by 100

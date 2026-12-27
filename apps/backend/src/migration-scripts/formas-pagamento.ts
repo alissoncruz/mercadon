@@ -2,6 +2,12 @@ import { MedusaContainer } from "@medusajs/framework";
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils";
 import { updateRegionsWorkflow } from "@medusajs/medusa/core-flows";
 import { storePaymentProviderIds } from "../modules/pagamento-loja/service";
+import { pixPaymentProviderId } from "../modules/pagamento-pix/service";
+
+const regionPaymentProviderIds = [
+  ...storePaymentProviderIds,
+  pixPaymentProviderId,
+];
 
 export default async function formasPagamento({
   container,
@@ -21,7 +27,7 @@ export default async function formasPagamento({
       .map((provider) => provider?.id)
       .filter((id): id is string => Boolean(id))
       .sort();
-    const next = [...storePaymentProviderIds].sort();
+    const next = [...regionPaymentProviderIds].sort();
     const same =
       current.length === next.length &&
       current.every((id: string, index: number) => id === next[index]);
@@ -36,7 +42,7 @@ export default async function formasPagamento({
     await updateRegionsWorkflow(container).run({
       input: {
         selector: { id: region.id },
-        update: { payment_providers: [...storePaymentProviderIds] },
+        update: { payment_providers: [...regionPaymentProviderIds] },
       },
     });
     logger.info(

@@ -6,6 +6,7 @@ import {
 } from "railway/iac"
 
 const repo = github("alissoncruz/mercadon", { branch: "master" })
+const pixRepo = github("alissoncruz/banana-payments", { branch: "main" })
 
 export default defineRailway(() => {
   // Shared pnpm workspace: keep repo root (no per-app rootDirectory).
@@ -35,6 +36,28 @@ export default defineRailway(() => {
       ADMIN_CORS: "https://${{backend.RAILWAY_PUBLIC_DOMAIN}}",
       AUTH_CORS:
         "https://${{backend.RAILWAY_PUBLIC_DOMAIN}},https://${{storefront.RAILWAY_PUBLIC_DOMAIN}}",
+      PIX_SERVICE_URL: "http://${{pix.RAILWAY_PRIVATE_DOMAIN}}:8080",
+      PIX_INTERNAL_SECRET: { generator: "${{secret(64)}}", isSealed: true },
+    },
+  })
+
+  const pix = service("pix", {
+    source: pixRepo,
+    build: {
+      builder: "DOCKERFILE",
+      dockerfilePath: "Dockerfile",
+    },
+    healthcheck: "/health",
+    healthcheckTimeout: 120,
+    deploy: {
+      sleepApplication: false,
+      restartPolicyType: "ON_FAILURE",
+    },
+    env: {
+      PORT: "8080",
+      BACKEND_NOTIFY_URL: `https://${backend.env.RAILWAY_PUBLIC_DOMAIN}/hooks/pix`,
+      PUBLIC_BASE_URL: "https://${{pix.RAILWAY_PUBLIC_DOMAIN}}",
+      PIX_INTERNAL_SECRET: backend.env.PIX_INTERNAL_SECRET,
     },
   })
 
@@ -60,7 +83,7 @@ export default defineRailway(() => {
   })
 
   return project("mercadon", {
-    resources: [backend, storefront],
+    resources: [backend, storefront, pix],
     variables: {
       ignore: [
         "RAILWAY_*",
@@ -68,6 +91,9 @@ export default defineRailway(() => {
         "backend/NIXPACKS_NODE_VERSION",
         "storefront/NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY",
         "storefront/NIXPACKS_NODE_VERSION",
+        "pix/DATABASE_URL",
+        "pix/MERCADOPAGO_ACCESS_TOKEN",
+        "pix/MERCADOPAGO_WEBHOOK_SECRET",
       ],
     },
   })

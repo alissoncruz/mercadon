@@ -22,6 +22,10 @@ module.exports = defineConfig({
             resolve: "./src/modules/pagamento-loja",
             id: "loja",
           },
+          {
+            resolve: "./src/modules/pagamento-pix",
+            id: "pix",
+          },
         ],
       },
     },

@@ -2,7 +2,7 @@
 
 Data: 2026-12-27
 Repositório: https://github.com/alissoncruz/banana-payments (serviço Pix) e https://github.com/alissoncruz/mercadon (integração com a loja)
-Status: proposto
+Status: aceito
 
 ## Objetivo
 

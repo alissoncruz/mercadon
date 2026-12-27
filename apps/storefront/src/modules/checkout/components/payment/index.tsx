@@ -1,6 +1,6 @@
 "use client"
 import { RadioGroup } from "@headlessui/react"
-import { getPaymentInfo, isStripeLike, storePaymentMethodIds } from "@lib/constants"
+import { checkoutPaymentMethodIds, getPaymentInfo, isStripeLike } from "@lib/constants"
 import { initiatePaymentSession } from "@lib/data/cart"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -149,8 +149,8 @@ const Payment = ({
                 {[...availablePaymentMethods]
                   .filter((paymentMethod) => paymentMethod.id !== "pp_system_default")
                   .sort((a, b) => {
-                    const aIndex = storePaymentMethodIds.indexOf(a.id)
-                    const bIndex = storePaymentMethodIds.indexOf(b.id)
+                    const aIndex = checkoutPaymentMethodIds.indexOf(a.id)
+                    const bIndex = checkoutPaymentMethodIds.indexOf(b.id)
                     if (aIndex === -1 && bIndex === -1) {
                       return a.id > b.id ? 1 : -1
                     }

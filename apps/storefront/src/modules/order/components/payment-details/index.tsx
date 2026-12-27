@@ -1,6 +1,6 @@
 import { Container, Heading, Text } from "@modules/common/components/ui"
 
-import { getPaymentInfo, isStorePayment, isStripeLike } from "@lib/constants"
+import { getPaymentInfo, isPix, isStorePayment, isStripeLike } from "@lib/constants"
 import Divider from "@modules/common/components/divider"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
@@ -40,7 +40,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
                   {getPaymentInfo(payment.provider_id)?.icon}
                 </Container>
                 <Text data-testid="payment-amount">
-                  {isStorePayment(payment.provider_id)
+                  {isPix(payment.provider_id) || isStorePayment(payment.provider_id)
                     ? getPaymentInfo(payment.provider_id)?.title
                     : isStripeLike(payment.provider_id) && payment.data?.card_last4
                       ? `**** **** **** ${payment.data.card_last4}`
